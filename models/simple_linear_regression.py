@@ -6,7 +6,16 @@ class SimpleLinearRegression:
         self.b = 0 # intercept (bias)
         self.lr = lr 
         self.n_iters = n_iters
-        
+        self.loss_history = []
+    
+    def fit(self, X, y):
+        for i in range(self.n_iters):
+            y_pred = self.predict(X)
+            self.loss_history.append(self._compute_loss(y, y_pred))
+            new_b = self.b - self.lr * np.mean(y_pred - y)
+            self.w = self.w - self.lr * np.mean((y_pred - y) * X)
+            self.b = new_b
+    
     def predict(self, X):
         y_pred = self.w * X + self.b # y_hat is a 1d numpy array
         return y_pred
